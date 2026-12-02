@@ -1,0 +1,50 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% -10%,#6d28d9,#1e1b4b 65%) fixed}
+button{font-family:inherit;touch-action:manipulation;transition:transform .12s,background .2s}
+button:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fde047;outline-offset:2px}
+.rope{background:repeating-linear-gradient(115deg,#92400e 0 6px,#d97706 6px 12px)}
+.bob{animation:bob 1.2s ease-in-out infinite;transform-origin:50% 100%}
+.pull{animation:tug .45s ease-out;transform-origin:50% 100%}
+@keyframes bob{50%{transform:rotate(-3deg) translateY(-2px)}}
+@keyframes tug{0%{transform:rotate(0)}40%{transform:rotate(-16deg) translateX(-6px)}100%{transform:rotate(0)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.popin{animation:pop .5s ease-out both}.shake{animation:shake .3s}
+.title{font-weight:700;letter-spacing:.02em;text-shadow:0 5px 0 #4c1d95,0 10px 22px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){.bob,.pull,.popin,.shake{animation:none}}
+
+/* ---- arcade theme ---- */
+body{background:radial-gradient(circle at 50% -10%,#7c3aed,#2e1065 55%,#1e1b4b) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 10%,rgba(255,255,255,.22),transparent 14%),radial-gradient(circle at 92% 10%,rgba(255,255,255,.22),transparent 14%),radial-gradient(circle at 50% 105%,rgba(250,204,21,.2),transparent 45%)}
+#root{position:relative}
+.title{text-shadow:none}
+.gold,.ice{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #3b0764) drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.gold{background-image:linear-gradient(#fff7ae,#fbbf24 55%,#f59e0b)}
+.ice{background-image:linear-gradient(#fff,#7dd3fc 55%,#2563eb)}
+.btn-gold{background:linear-gradient(#fde047,#f59e0b);color:#3b1d00;border:3px solid #fff7c2;box-shadow:0 6px 0 #b45309,0 10px 20px rgba(0,0,0,.35)}
+.btn-glass{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn-glass:hover{background:rgba(255,255,255,.26)}
+.card{background:linear-gradient(rgba(91,33,182,.88),rgba(49,17,110,.92));border:3px solid rgba(196,181,253,.6);border-radius:28px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.ribbon{display:inline-block;background:linear-gradient(90deg,#6d28d9,#a855f7,#6d28d9);padding:.35rem 1.6rem;border-radius:10px;font-weight:700;border:2px solid #c4b5fd;transform:rotate(-2deg);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.badge{border:3px solid rgba(255,255,255,.75);border-radius:20px;padding:6px 16px;font-weight:700;font-size:1.1rem;line-height:1.15;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.pill{background:linear-gradient(#1e1b4b,#312e81);border:3px solid #fbbf24;border-radius:999px;padding:2px 22px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.glow{filter:drop-shadow(0 0 18px rgba(250,204,21,.8))}
+
+/* ---- neon dashboard theme ---- */
+body{background:radial-gradient(ellipse at 15% 0%,#6d28d9 0,transparent 45%),radial-gradient(ellipse at 95% 100%,rgba(190,24,93,.35) 0,transparent 40%),linear-gradient(#1b0a4d,#2a0f6e 60%,#1b0a4d) fixed}
+body::before{background:radial-gradient(circle at 12% 35%,rgba(168,85,247,.2),transparent 25%),radial-gradient(circle at 85% 70%,rgba(236,72,153,.15),transparent 25%)}
+.card{background:linear-gradient(160deg,rgba(109,40,217,.45),rgba(49,17,110,.6));border:2px solid rgba(192,132,252,.55);border-radius:26px;box-shadow:0 0 22px rgba(168,85,247,.35),inset 0 0 18px rgba(255,255,255,.05);backdrop-filter:blur(6px)}
+.btn-glass,.neon{background:rgba(76,29,149,.7);border:2px solid #a855f7;color:#fff;box-shadow:0 0 14px rgba(168,85,247,.5)}
+.neon{border-radius:999px;padding:.5rem 1.2rem;font-weight:700}
+.navit{display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;border-radius:16px;font-weight:700;background:rgba(255,255,255,.07);width:100%;text-align:left}
+.navit.on{background:linear-gradient(#fb923c,#f97316);box-shadow:0 0 16px rgba(249,115,22,.6)}
+.okglow{animation:okpulse .8s ease-out}
+@keyframes okpulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.9)}100%{box-shadow:0 0 0 28px rgba(74,222,128,0)}}
+.burst-p{position:absolute;left:50%;top:42%;font-size:1.7rem;animation:burst .95s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.1);opacity:0}}
+.burst-msg{position:absolute;left:50%;top:42%;font-size:clamp(1.8rem,6vw,3.5rem);font-weight:700;color:#fde047;text-shadow:0 4px 0 #78350f,0 0 24px rgba(250,204,21,.8);white-space:nowrap;animation:msgup 1.2s ease-out forwards}
+@keyframes msgup{0%{transform:translate(-50%,-30%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-120%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.okglow,.burst-p,.burst-msg{animation:none}}
